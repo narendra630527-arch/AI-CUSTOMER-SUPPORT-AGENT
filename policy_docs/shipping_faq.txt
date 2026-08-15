@@ -1,0 +1,18 @@
+# NovaCart Shipping & Delivery FAQ (NC-POL-2026-SHIP)
+
+1. Shipping Options & Delivery Times:
+- Standard Shipping: 3-5 business days across domestic regions. Free on orders above $50.
+- Express Shipping: 1-2 business days ($9.99 flat rate).
+- Overnight Delivery: Next-day delivery for orders placed before 2:00 PM EST ($19.99).
+
+2. Order Processing & Tracking:
+- Orders are processed within 24 hours on business days (Mon-Fri).
+- Once shipped, a tracking number and carrier link are emailed and updated in your NovaCart account.
+
+3. International Shipping:
+- We ship to over 50 countries worldwide. International shipping typically takes 7-14 business days.
+- Customs duties and import taxes are the responsibility of the recipient.
+
+4. Lost or Damaged Packages:
+- If your tracking status shows "Delivered" but you have not received your package, check with household members and neighbors.
+- Report missing or damaged packages within 7 days of the carrier delivery scan to initiate a carrier investigation.

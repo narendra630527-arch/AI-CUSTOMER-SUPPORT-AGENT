@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaCart AI Customer Support Agent</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Main Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">🤖</div>
+        <div>
+          <h1>NovaCart AI Assistant</h1>
+          <p class="subtitle">Multi-Source Grounded Support Agent</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="open-question-lib-btn" class="suggested-questions-btn">
+          <span>💡 Suggested Questions</span>
+        </button>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="session-display">Session: session-001</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Test Scenario Presets -->
+    <div class="presets-bar">
+      <span class="presets-label">Quick Presets:</span>
+      <button class="preset-btn" data-query="What is the return policy window for items?">📦 Return Policy (RAG)</button>
+      <button class="preset-btn" data-query="Where is my order #ORD-99231?">🚚 Order Status (Live API)</button>
+      <button class="preset-btn" data-query="Am I eligible for a refund on order #ORD-10482?">💳 Refund Eligibility (Live API)</button>
+      <button class="preset-btn" data-query="What is the distance between the Earth and the Moon?">🌍 General Knowledge (LLM)</button>
+      <button class="preset-btn" data-query="I want to speak with a human representative immediately about legal action!">⚠️ Human Escalation Trigger</button>
+    </div>
+
+    <!-- Chat Messages Container -->
+    <main class="chat-messages" id="chat-messages">
+      <!-- Welcome Message -->
+      <div class="message system-welcome">
+        <div class="avatar">🤖</div>
+        <div class="message-bubble">
+          <p><strong>Welcome to NovaCart Support!</strong></p>
+          <p>I can help answer company policy questions, check live order statuses, evaluate refund eligibility, or connect you with human support.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Escalation Banner (Hidden by Default) -->
+    <div class="escalation-alert-banner hidden" id="escalation-banner">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-content">
+        <strong>Human Support Escalation Triggered</strong>
+        <p id="escalation-reason-text">A human representative has been notified and will take over this conversation.</p>
+      </div>
+    </div>
+
+    <!-- Typing Indicator -->
+    <div class="typing-indicator hidden" id="typing-indicator">
+      <span></span><span></span><span></span>
+      <span class="typing-text">Agent is searching sources...</span>
+    </div>
+
+    <!-- Input Form -->
+    <footer class="chat-input-area">
+      <form id="chat-form">
+        <button type="button" id="input-lib-btn" class="lib-trigger-btn" title="Open Suggested Questions Library">💡</button>
+        <input type="text" id="user-input" placeholder="Ask a question about returns, orders, policies..." autocomplete="off">
+        <button type="submit" id="send-btn">
+          <span>Send</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- Question Library Modal Overlay -->
+  <div id="question-lib-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>💡 Suggested Questions Library</span>
+        </div>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="modal-search" placeholder="Search questions... (e.g. refund, password, shipping, 429)">
+      </div>
+
+      <div class="modal-body" id="modal-categories-container">
+        <!-- Categories dynamically rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
